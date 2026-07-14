@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ресторан "Пушкин"</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Georgia', serif;
+            background: #0d0d0d;
+            color: #f5f5f5;
+            line-height: 1.6;
+        }
+        .hero {
+            background: #1a1a1a;
+            text-align: center;
+            padding: 30px 20px 20px;
+            border-bottom: 3px solid #d4af37;
+        }
+        .hero h1 {
+            font-size: 52px;
+            letter-spacing: 4px;
+            color: #d4af37;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+        .hero p {
+            font-size: 18px;
+            color: #aaa;
+            margin-top: 5px;
+            letter-spacing: 2px;
+        }
+        .hero img {
+            width: 100%;
+            max-height: 350px;
+            object-fit: cover;
+            border-radius: 20px;
+            margin-top: 20px;
+            border: 2px solid #d4af37;
+            box-shadow: 0 0 40px rgba(0,0,0,0.9);
+        }
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .menu-title {
+            text-align: center;
+            font-size: 36px;
+            color: #d4af37;
+            border-bottom: 2px dashed #d4af37;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+            letter-spacing: 3px;
+        }
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+        .menu-item {
+            background: #1c1c1c;
+            padding: 20px;
+            border-radius: 16px;
+            border-left: 6px solid #d4af37;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            text-align: center;
+            cursor: pointer;
+        }
+        .menu-item:hover {
+            transform: scale(1.02);
+            background: #262626;
+        }
+        .menu-item img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            border: 1px solid #333;
+        }
+        .menu-item h3 {
+            font-size: 20px;
+            color: #fff;
+            margin-bottom: 5px;
+        }
+        .menu-item .desc {
+            color: #aaa;
+            font-size: 14px;
+            font-style: italic;
+        }
+        .menu-item .price {
+            display: block;
+            margin-top: 12px;
+            font-size: 22px;
+            font-weight: bold;
+            color: #d4af37;
+        }
+        .order-block {
+            text-align: center;
+            margin: 50px 0 30px;
+            padding: 40px;
+            background: #1a1a1a;
+            border-radius: 30px;
+            border: 1px solid #d4af37;
+        }
+        .order-block h2 {
+            font-size: 28px;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+        .order-block p {
+            color: #aaa;
+            margin-bottom: 25px;
+            font-size: 16px;
+        }
+        .btn-gold {
+            background: #d4af37;
+            color: #0d0d0d;
+            border: none;
+            padding: 18px 60px;
+            font-size: 20px;
+            font-weight: bold;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-gold:hover {
+            background: #fff;
+            transform: scale(1.05);
+            box-shadow: 0 0 50px rgba(212, 175, 55, 0.6);
+        }
+        .btn-gold.small {
+            padding: 12px 30px;
+            font-size: 16px;
+        }
+        .hall-scheme {
+            display: none;
+            margin-top: 40px;
+            padding: 30px;
+
+> Артемий:
+background: #1a1a1a;
+            border-radius: 20px;
+            border: 2px solid #d4af37;
+        }
+        .hall-scheme.active {
+            display: block;
+        }
+        .hall-scheme h3 {
+            text-align: center;
+            color: #d4af37;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+        .hall-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        .table {
+            background: #2a2a2a;
+            border: 2px solid #555;
+            border-radius: 12px;
+            padding: 15px 5px;
+            text-align: center;
+            color: #fff;
+            font-size: 14px;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+        .table:hover {
+            border-color: #d4af37;
+            background: #333;
+        }
+        .table.free {
+            border-color: #2e7d32;
+        }
+        .table.busy {
+            border-color: #c62828;
+            opacity: 0.5;
+        }
+        .table.window {
+            border-color: #1565c0;
+        }
+        .table-label {
+            font-size: 12px;
+            color: #aaa;
+            display: block;
+        }
+        .contact-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        .contact-buttons a {
+            display: inline-block;
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #444;
+            font-size: 14px;
+            border-top: 1px solid #222;
+            margin-top: 20px;
+        }
+        /* Форма бронирования */
+        .booking-form {
+            margin-top: 30px;
+            padding: 30px;
+            background: #1a1a1a;
+            border-radius: 20px;
+            border: 1px solid #333;
+            text-align: left;
+        }
+        .booking-form h3 {
+            color: #d4af37;
+            font-size: 24px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .booking-form label {
+            display: block;
+            margin: 10px 0 5px;
+            color: #ccc;
+            font-size: 14px;
+        }
+        .booking-form input,
+        .booking-form select,
+        .booking-form textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #333;
+            background: #0d0d0d;
+            color: #fff;
+            font-size: 16px;
+        }
+        .booking-form input:focus,
+        .booking-form select:focus,
+        .booking-form textarea:focus {
+            border-color: #d4af37;
+            outline: none;
+        }
+        .booking-form .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        .booking-form .btn-gold {
+            width: 100%;
+            margin-top: 20px;
+        }
+        @media (max-width: 700px) {
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 32px;
+            }
+            .hall-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .booking-form .form-row {
+                grid-template-columns: 1fr;
+            }
+            .contact-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="hero">
+        <h1>Ресторан "Пушкин"</h1>
+        <p>Изысканная кухня у моря</p>
+        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=400&fit=crop" alt="Интерьер ресторана">
+    </div>
+
+    <div class="container">
+        <h2 class="menu-title">Наше меню</h2>
+        <div class="menu-grid">
+            <!-- Стейк -->
+            <div class="menu-item" onclick="showComposition('Мраморная говядина премиум-класса, выдержанная 28 дней. Подается с трюфельным пюре, соусом демиглас на основе телячьих костей и хрустящим луком фри.', '3 200 ₽')">
+                <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?w=400&h=200&fit=crop" alt="Стейк">
+                <h3>Стейк из мраморной говядины</h3>
+                <span class="desc">С соусом демиглас и трюфельным пюре</span>
+                <span class="price">3 200 ₽</span>
+            </div>
+            <!-- Паста -->
+            <div class="menu-item" onclick="showComposition('Креветки тигровые, мидии новозеландские, кальмары, сливки 20%, пармезан DOP, чеснок, белое вино и свежая петрушка.', '2 100 ₽')">
+                <img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=400&h=200&fit=crop" alt="Паста">
+                <h3>Паста с морепродуктами</h3>
+                <span class="desc">Креветки, мидии, кальмары в сливочном соусе</span>
+                <span class="price">2 100 ₽</span>
+            </div>
+            <!-- Утка -->
+            <div class="menu-item" onclick="showComposition('Утиная грудка фермерская, соус из брусники и клюквы с красным вином, запеченный картофель с розмарином и тимьяном.', '2 400 ₽')">
+                <img src="https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?w=400&h=200&fit=crop" alt="Утка">
+                <h3>Утиная грудка конфи</h3>
+                <span class="desc">С ягодным соусом и запеченным картофелем</span>
+                <span class="price">2 400 ₽</span>
+            </div><!-- Тартар -->
+            <div class="menu-item" onclick="showComposition('Лосось атлантический свежий, авокадо, кунжут белый и черный, соус понзу (соевый соус, цитрусовый сок, кунжутное масло)', '1 800 ₽')">
+                <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=400&h=200&fit=crop" alt="Тартар">
+                <h3>Тартар из лосося</h3>
+                <span class="desc">С авокадо, кунжутом и соусом понзу</span>
+                <span class="price">1 800 ₽</span>
+            </div>
+            <!-- Ризотто -->
+            <div class="menu-item" onclick="showComposition('Рис Арборио, белые грибы, пармезан 36 месяцев, трюфельное масло, лук-шалот и белое вино.', '1 900 ₽')">
+                <img src="https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?w=400&h=200&fit=crop" alt="Ризотто">
+                <h3>Ризотто с белыми грибами</h3>
+                <span class="desc">Пармезан, трюфельное масло</span>
+                <span class="price">1 900 ₽</span>
+            </div>
+            <!-- Тирамису -->
+            <div class="menu-item" onclick="showComposition('Маскарпоне, яйца, сахар, кофе эспрессо, печенье Савоярди, какао-порошок и ликер Marsala.', '950 ₽')">
+                <img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=400&h=200&fit=crop" alt="Тирамису">
+                <h3>Тирамису</h3>
+                <span class="desc">Классический десерт с маскарпоне</span>
+                <span class="price">950 ₽</span>
+            </div>
+        </div><!-- Контактные кнопки -->
+        <div style="text-align:center; margin: 20px 0;">
+            <div class="contact-buttons">
+                <a href="tel:+79991234567" class="btn-gold small">
+                    📞 Позвонить
+                </a>
+                <a href="https://yandex.ru/maps/?text=Сочи+Пушкина+39" target="_blank" class="btn-gold small">
+                    🗺 Как добраться
+                </a>
+            </div>
+        </div><div class="order-block">
+            <h2>Забронируйте столик</h2>
+            <p>Выберите место в нашем зале</p>
+            <button class="btn-gold" onclick="toggleHall()">
+                Посмотреть схему зала
+            </button>
+
+            <div id="hallScheme" class="hall-scheme">
+                <h3>Схема зала</h3>
+                <p style="text-align:center; color:#aaa; margin-bottom:15px; font-size:14px;">
+                    Свободно  |  Занято  |  У окна
+                </p>
+                <div class="hall-grid">
+                    <div class="table free window">Стол 1<br><span class="table-label">У окна</span></div>
+                    <div class="table busy">Стол 2<br><span class="table-label">Занят</span></div>
+                    <div class="table free">Стол 3<br><span class="table-label">Свободен</span></div>
+                    <div class="table free window">Стол 4<br><span class="table-label">У окна</span></div>
+                    <div class="table busy">Стол 5<br><span class="table-label">Занят</span></div>
+                    <div class="table free">Стол 6<br><span class="table-label">Свободен</span></div>
+                    <div class="table free">Стол 7<br><span class="table-label">Свободен</span></div>
+                    <div class="table free window">Стол 8<br><span class="table-label">У окна</span></div>
+                    <div class="table free">Стол 9<br><span class="table-label">Свободен</span></div>
+                    <div class="table busy">Стол 10<br><span class="table-label">Занят</span></div>
+                    <div class="table free">Стол 11<br><span class="table-label">Свободен</span></div>
+                    <div class="table free">Стол 12<br><span class="table-label">Свободен</span></div>
+                </div>
+                <p style="text-align:center; margin-top:20px; color:#888; font-size:14px;">
+                    Нажмите на столик для бронирования
+                </p>
+            </div>
+        </div><!-- Форма бронирования -->
+        <div class="booking-form">
+            <h3>Онлайн-бронирование столика</h3>
+            <form onsubmit="submitBooking(event)">
+                <div class="form-row">
+                    <div>
+                        <label for="name">Имя</label>
+                        <input type="text" id="name" placeholder="Ваше имя" required>
+                    </div>
+                    <div>
+                        <label for="phone">Телефон</label>
+                        <input type="tel" id="phone" placeholder="+7 (___) ___-__-__" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div>
+                        <label for="date">Дата</label>
+                        <input type="date" id="date" required>
+                    </div>
+                    <div>
+                        <label for="time">Время</label>
+                        <input type="time" id="time" required>
+                    </div>
+                </div>
+                <div>
+                    <label for="guests">Количество гостей</label>
+                    <select id="guests">
+                        <option value="1">1 гость</option>
+                        <option value="2" selected>2 гостя</option>
+                        <option value="3">3 гостя</option>
+                        <option value="4">4 гостя</option>
+                        <option value="5">5 гостей</option>
+                        <option value="6">6 гостей</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="comment">Комментарий</label>
+                    <textarea id="comment" rows="2" placeholder="Особые пожелания, детский стульчик и т.д."></textarea>
+                </div>
+                <button type="submit" class="btn-gold">Забронировать</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        © 2025 Ресторан "Пушкин" | г. Сочи, ул. Пушкина, 39
+    </footer><script>
+        function showComposition(ingredients, price) {
+            alert("Состав блюда:\n" + ingredients + "\n\nСтоимость: " + price);
+        }
+
+        function toggleHall() {
+            var scheme = document.getElementById('hallScheme');
+            if (scheme.classList.contains('active')) {
+                scheme.classList.remove('active');
+            } else {
+                scheme.classList.add('active');
+                scheme.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            var tables = document.querySelectorAll('.table');
+            tables.forEach(function(table) {
+                table.addEventListener('click', function() {
+                    if (this.classList.contains('free') || this.classList.contains('window')) {
+                        alert('Вы выбрали ' + this.innerText.trim() + '.\nДля подтверждения позвоните по телефону +7 (999) 123-45-67');
+                    } else {
+                        alert('Этот столик уже занят. Выберите другой.');
+                    }
+                });
+            });
+        });
+
+        function submitBooking(e) {
+            e.preventDefault();
+            var name = document.getElementById('name').value;
+            var phone = document.getElementById('phone').value;
+            var date = document.getElementById('date').value;
+            var time = document.getElementById('time').value;
+            var guests = document.getElementById('guests').value;
+            var comment = document.getElementById('comment').value;
+
+            alert(
+                'Ваша заявка принята!\n\n' +
+                'Имя: ' + name + '\n' +
+                'Телефон: ' + phone + '\n' +
+                'Дата: ' + date + '\n' +
+                'Время: ' + time + '\n' +
+                'Гостей: ' + guests + '\n' +
+                'Комментарий: ' + (comment || '—') + '\n\n' +
+                'Наш администратор свяжется с вами в ближайшее время.'
+            );
+        }
+    </script>
+</body>
+</html>
+

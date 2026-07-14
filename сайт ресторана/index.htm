@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ресторан "Пушкин" — Премиум</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Georgia', serif;
+            background: #0a0a0a;
+            color: #f5f0e8;
+            overflow-x: hidden;
+        }
+
+        /* ===== ФОН С ЧАСТИЦАМИ ===== */
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* ===== ОБЩИЙ КОНТЕЙНЕР ===== */
+        .main-wrapper {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== ШАПКА ===== */
+        .top-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 16px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(14px);
+            border-bottom: 2px solid rgba(212, 175, 55, 0.3);
+        }
+        .top-bar .logo {
+            font-size: 26px;
+            font-weight: bold;
+            letter-spacing: 4px;
+            color: #d4af37;
+            text-shadow: 0 0 30px rgba(212, 175, 55, 0.15);
+        }
+        .top-bar .logo span { color: #f5f0e8; }
+        .top-bar .cart-btn {
+            background: transparent;
+            border: 2px solid #d4af37;
+            color: #f5f0e8;
+            padding: 8px 22px;
+            border-radius: 40px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .top-bar .cart-btn:hover {
+            background: #d4af37;
+            color: #0a0a0a;
+        }
+        .top-bar .cart-btn span {
+            background: #d4af37;
+            color: #0a0a0a;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* ===== ГЕРОЙ ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 100px 20px 60px;
+            position: relative;
+        }
+        .hero h1 {
+            font-size: 82px;
+            color: #d4af37;
+            letter-spacing: 12px;
+            text-shadow: 0 0 80px rgba(212, 175, 55, 0.15);
+            animation: glowPulse 4s ease-in-out infinite;
+        }
+        @keyframes glowPulse {
+            0%, 100% { text-shadow: 0 0 80px rgba(212, 175, 55, 0.15); }
+            50% { text-shadow: 0 0 120px rgba(212, 175, 55, 0.35); }
+        }
+        .hero h1 span { color: #f5f0e8; }
+        .hero p {
+            font-size: 22px;
+            color: #aaa;
+            margin: 20px 0 30px;
+            letter-spacing: 3px;
+            max-width: 600px;
+        }
+        .hero .btn-group {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .btn-gold {
+            background: #d4af37;
+            color: #0a0a0a;
+            border: none;
+            padding: 16px 45px;
+            border-radius: 60px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.2);
+        }
+        .btn-gold:hover {
+            background: #f5f0e8;
+            transform: scale(1.05);
+            box-shadow: 0 0 60px rgba(212, 175, 55, 0.4);
+        }
+        .
+
+btn-gold.outline {
+            background: transparent;
+            border: 2px solid #d4af37;
+            color: #f5f0e8;
+        }
+        .btn-gold.outline:hover {
+            background: #d4af37;
+            color: #0a0a0a;
+        }
+
+        /* ===== КАТЕГОРИИ ===== */
+        .category-nav {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            padding: 20px;
+            background: rgba(20, 20, 20, 0.9);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(212, 175, 55, 0.15);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+            flex-wrap: wrap;
+            position: sticky;
+            top: 70px;
+            z-index: 50;
+        }
+        .category-nav a {
+            color: #888;
+            text-decoration: none;
+            font-size: 15px;
+            padding: 8px 22px;
+            border-radius: 40px;
+            transition: 0.3s;
+            border: 1px solid transparent;
+            letter-spacing: 1px;
+        }
+        .category-nav a:hover {
+            color: #f5f0e8;
+            border-color: #d4af37;
+            background: rgba(212, 175, 55, 0.08);
+        }
+
+        /* ===== СЕКЦИИ ===== */
+        .section {
+            padding: 70px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .section-title {
+            font-size: 42px;
+            color: #d4af37;
+            text-align: center;
+            letter-spacing: 5px;
+            margin-bottom: 6px;
+        }
+        .section-sub {
+            text-align: center;
+            color: #888;
+            font-size: 16px;
+            margin-bottom: 40px;
+            letter-spacing: 2px;
+        }
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        .menu-item {
+            background: rgba(20, 20, 20, 0.9);
+            padding: 20px;
+            border-radius: 20px;
+            border: 1px solid #2a2a2a;
+            text-align: center;
+            transition: 0.4s;
+            cursor: pointer;
+        }
+        .menu-item:hover {
+            transform: translateY(-8px);
+            border-color: #d4af37;
+            box-shadow: 0 15px 50px rgba(212, 175, 55, 0.08);
+        }
+        .menu-item img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 16px;
+            margin-bottom: 12px;
+        }
+        .menu-item h3 {
+            font-size: 20px;
+            color: #f5f0e8;
+        }
+        .menu-item .desc {
+            color: #888;
+            font-size: 14px;
+            margin: 4px 0 10px;
+        }
+        .menu-item .price {
+            font-size: 22px;
+            font-weight: bold;
+            color: #d4af37;
+        }
+        .menu-item .add-btn {
+            background: #d4af37;
+            color: #0a0a0a;
+            border: none;
+            padding: 6px 20px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+        .menu-item .add-btn:hover {
+            background: #f5f0e8;
+            transform: scale(1.05);
+        }
+
+        /* ===== КАРТА ===== */
+        .map-section {
+            padding: 60px 20px;
+            background: rgba(20, 20, 20, 0.5);
+            border-top: 2px solid rgba(212, 175, 55, 0.15);
+            border-bottom: 2px solid rgba(212, 175, 55, 0.15);
+        }
+        .map-section .map-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            border-radius: 24px;
+            overflow: hidden;
+            border: 2px solid #2a2a2a;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+        .map-section .map-container iframe {
+            width: 100%;
+            height: 400px;
+            border: none;
+            display: block;
+        }
+
+        /* ===== БРОНИРОВАНИЕ ===== */
+        .booking-section {
+            padding: 60px 20px;
+            max-width: 800px;
+
+margin: 0 auto;
+        }
+        .booking-section form {
+            background: rgba(20, 20, 20, 0.9);
+            padding: 30px;
+            border-radius: 24px;
+            border: 1px solid #2a2a2a;
+        }
+        .booking-section form input,
+        .booking-section form select,
+        .booking-section form textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid #2a2a2a;
+            background: #0a0a0a;
+            color: #f5f0e8;
+            font-size: 16px;
+            margin-bottom: 12px;
+            font-family: 'Georgia', serif;
+        }
+        .booking-section form input:focus,
+        .booking-section form select:focus {
+            border-color: #d4af37;
+            outline: none;
+        }
+        .booking-section form .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        /* ===== АДАПТИВ ===== */
+        @media (max-width: 800px) {
+            .menu-grid { grid-template-columns: 1fr 1fr; }
+            .hero h1 { font-size: 44px; letter-spacing: 6px; }
+            .category-nav a { font-size: 13px; padding: 6px 14px; }
+            .booking-section form .form-row { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 500px) {
+            .menu-grid { grid-template-columns: 1fr; }
+            .top-bar .logo { font-size: 18px; }
+            .top-bar { padding: 12px 16px; }
+            .hero h1 { font-size: 32px; }
+        }
+
+        /* ===== АНИМАЦИЯ ПОЯВЛЕНИЯ ===== */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+<!-- ===== КАНВАС С ЧАСТИЦАМИ ===== -->
+<canvas id="particles-canvas"></canvas>
+
+<div class="main-wrapper">
+    <!-- ===== ШАПКА ===== -->
+    <div class="top-bar">
+        <div class="logo">ПУШКИН <span>ъ</span></div>
+        <button class="cart-btn" onclick="toggleCart()">
+            🛒 Корзина <span id="cartCount">0</span>
+        </button>
+    </div>
+
+    <!-- ===== ГЕРОЙ ===== -->
+    <section class="hero">
+        <h1>ПУШКИН <span>ъ</span></h1>
+        <p>Изысканная русская кухня в сердце Сочи.<br>Традиции, которые мы храним с 1998 года.</p>
+        <div class="btn-group">
+            <a href="#menu" class="btn-gold">Смотреть меню</a>
+            <a href="tel:+79991234567" class="btn-gold outline">📞 Позвонить</a>
+        </div>
+    </section>
+
+    <!-- ===== НАВИГАЦИЯ ===== -->
+    <div class="category-nav" id="menu">
+        <a href="#section-sushi">🍣 Роллы</a>
+        <a href="#section-hot">🔥 Горячее</a>
+        <a href="#section-salads">🥗 Салаты</a>
+        <a href="#section-desserts">🍰 Десерты</a>
+        <a href="#section-drinks">🥤 Напитки</a>
+    </div>
+
+    <!-- ===== РОЛЛЫ ===== -->
+    <section class="section fade-up" id="section-sushi">
+        <h2 class="section-title">🍣 Роллы</h2>
+        <p class="section-sub">Авторские роллы от шеф-повара</p>
+        <div class="menu-grid">
+            <div class="menu-item" data-name="Филадельфия" data-price="890" data-ingredients="Лосось, сливочный сыр, огурец, нори, рис">
+                <img src="https://i.pinimg.com/736x/9e/60/11/9e6011f63f3f44d3f3f52c0b5d5d8c7e.jpg" alt="Филадельфия">
+                <h3>Филадельфия</h3>
+                <div class="desc">Лосось, сливочный сыр, огурец</div>
+                <span class="price">890 ₽</span>
+                <button class="add-btn" onclick="addToCart(this); event.stopPropagation();">+ В корзину</button>
+            </div>
+            <div class="menu-item" data-name="Калифорния" data-price="750" data-ingredients="Крабовое мясо, авокадо, огурец, тобико, нори, рис">
+                <img src="https://i.pinimg.com/736x/7f/8a/9b/7f8a9b2c3d4e5f6a7b8c9d0e1f2a3b4c.jpg" alt="Калифорния">
+                <h3>Калифорния</h3>
+                <div class="desc">Краб, авокадо, тобико</div>
+                <span class="price">750 ₽</span>
+                <button class="add-btn" onclick="addToCart(this); event.stopPropagation();">+ В корзину</button>
+            </div>
+            <div class="menu-item" data-name="Дракон" data-price="1150" data-ingredients="Угорь, авокадо, сливочный сыр, огурец, соус унаги">
+                <img src="https://i.pinimg.com/736x/9b/1c/2d/9b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e.jpg" alt="Дракон">
+                <h3>Дракон</h3>
+                <div class="desc">Угорь, авокадо, сыр</div>
+                <span class="price">1 150 ₽</span>
+                <button class="add-btn" onclick="addToCart(this); event.stopPropagation();">+ В корзину</button>
+            </div>
+        </div>
+    </section>
+<!-- ===== ГОРЯЧЕЕ ===== -->
+    <section class="section fade-up" id="section-hot">
+        <h2 class="section-title">🔥 Горячее</h2>
+        <p class="section-sub">Блюда, согревающие душу</p>
+        <div class="menu-grid">
+            <div class="menu-item" data-name="Стейк Рибай" data-price="3200" data-ingredients="Мраморная говядина (зерновая), трюфельное масло, соль, перец, соус демиглас">
+                <img src="https://i.pinimg.com/736x/2e/3b/8a/2e3b8a2d8f4a8a4a8a4a8a4a8a4a8a4a.jpg" alt="Стейк">
+                <h3>Стейк Рибай</h3>
+                <div class="desc">Мраморная говядина, трюфельное масло</div>
+                <span class="price">3 200 ₽</span>
+                <button class="add-btn" onclick="addToCart(this); event.stopPropagation();">+ В корзину</button>
+            </div>
+            <div class="menu-item" data-name="Утка конфи" data-price="2400" data-ingredients="Утиная грудка, ягодный соус (брусника, клюква), картофель, розмарин">
+                <img src="https://i.pinimg.com/736x/6e/7b/1a/6e7b1a2e3f4a5b6c7d8e9f0a1b2c3d4e.jpg" alt="Утка">
+                <h3>Утка конфи</h3>
+                <div class="desc">Ягодный соус, запечённый картофель</div>
+                <span class="price">2 400 ₽</span>
+                <button class="add-btn" onclick="addToCart(this); event.stopPropagation();">+ В корзину</button>
+            </div>
+            <div class="menu-item" data-name="Лосось на гриле" data-price="2100" data-ingredients="Лосось свежий, соус из белого вина, овощи-гриль, лимон">
+                <img src="https://i.pinimg.com/736x/9e/60/11/9e6011f63f3f44d3f3f52c0b5d5d8c7e.jpg" alt="Лосось">
+                <h3>Лосось на гриле</h3>
+                <div class="desc">Соус из белого вина, овощи</div>
+                <span class="price">2 100 ₽</span>
+                <button class="add-btn" onclick="addToCart(this); event.stopPropagation();">+ В корзину</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== САЛАТЫ ===== -->
+    <section class="section fade-up" id="section-salads">
+        <h2 class="section-title">🥗 Салаты</h2>
+        <p class="section-sub">Свежесть и польза в каждой тарелке</p>
+        <div class="menu-grid">
+            <div class="menu-item" data-name="Цезарь с креветками" data-price="620" data-ingredients="Креветки, салат айсберг, пармезан, соус Цезарь, гренки">
+                <img src="https://i.pinimg.com/736x/3e/4f/5a/3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b.jpg" alt="Цезарь">
+                <h3>Цезарь с креветками</h3>
+                <div class="desc">Креветки, салат, пармезан</div>
+                <span class="price">620 ₽</span>
+                <button class="add-btn" onclick="addToCart(this); event.stopPropagation();">+ В корзину</button>
+            </div>
+            <div class="menu-item" data-name="Греческий" data-price="480" data-ingredients="Фета, оливки, огурцы, томаты, перец, красный лук, орегано">
+                <img src="https://i.pinimg.com/736x/9a/9c/9e/9a9c9e6b9e7f4b9e9e8f9e7e9e9e9e9e.jpg" alt="Греческий">
+                <h3>Греческий салат</h3>
+                <div class="desc">Фета, оливки, огурцы, томаты</div>
+                <span class="price">480 ₽</span>
+                <button class="add-btn" onclick="addToCart(this); event.stopPropagation();">+ В корзину</button>
+            </div>
+            <div class="menu-item" data-name="Оливье с языком" data-price="560" data-ingredients="Язык говяжий, огурцы, яйца, морковь, горошек, майонез">
+                <img src="https://i.pinimg.com/736x/8a/9b/1c/8a9b1c2d3e4f5a6b7c8d9e0f1a2b3c4d.jpg" alt="Оливье">
+                <h3>Оливье с языком</h3>
+                <div class="desc">Язык, огурцы, яйца, горошек</div>
+                <span class="price">560 ₽</span>
+                <button class="add-btn" onclick="addToCart(this); event.stopPropagation();">+ В корзину</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ДЕСЕРТЫ ===== -->
+    <section class="section fade-up" id="section-desserts">
+        <h2 class="section-title">🍰 Десерты</h2>
+
+<p class="section-sub">Сладкое завершение ужина</p>
+        <div class="menu-grid">
+            <div class="menu-item" data-name="Тирамису" data-price="950" data-ingredients="Маскарпоне, яйца, сахар, кофе, печенье Савоярди, какао, ликёр Marsala">
+                <img src="https://i.pinimg.com/736x/1c/2d/3e/1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f.jpg" alt="Тирамису">
+                <h3>Тирамису</h3>
+                <div class="desc">Маскарпоне, кофе, ликёр</div>
+                <span class="price">950 ₽</span>
+                <button class="add-btn" onclick="addToCart(this); event.stopPropagation();">+ В корзину</button>
+            </div>
+            <div class="menu-item" data-name="Медовик" data-price="780" data-ingredients="Мёд, сметанный крем, грецкие орехи, мука, яйца">
+                <img src="https://i.pinimg.com/736x/3e/4f/5a/3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b.jpg" alt="Медовик">
+                <h3>Медовик</h3>
+                <div class="desc">Мёд, сметанный крем, орехи</div>
+                <span class="price">780 ₽</span>
+                <button class="add-btn" onclick="addToCart(this); event.stopPropagation();">+ В корзину</button>
+            </div>
+            <div class="menu-item" data-name="Панна-котта" data-price="620" data-ingredients="Сливки, сахар, желатин, ваниль, ягодный соус">
+                <img src="https://i.pinimg.com/736x/8a/9b/1c/8a9b1c2d3e4f5a6b7c8d9e0f1a2b3c4d.jpg" alt="Панна-котта">
+                <h3>Панна-котта</h3>
+                <div class="desc">С ягодным соусом</div>
+                <span class="price">620 ₽</span>
+                <button class="add-btn" onclick="addToCart(this); event.stopPropagation();">+ В корзину</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== НАПИТКИ ===== -->
+    <section class="section fade-up" id="section-drinks">
+        <h2 class="section-title">🥤 Напитки</h2>
+        <p class="section-sub">Освежающие и согревающие</p>
+        <div class="menu-grid">
+            <div class="menu-item" data-name="Морс клюквенный" data-price="320" data-ingredients="Клюква, мёд, мята, вода">
+                <img src="https://i.pinimg.com/736x/9a/9c/9e/9a9c9e6b9e7f4b9e9e8f9e7e9e9e9e9e.jpg" alt="Морс">
+                <h3>Морс клюквенный</h3>
+                <div class="desc">Клюква, мёд, мята</div>
+                <span class="price">320 ₽</span>
+                <button class="add-btn" onclick="addToCart(this); event.stopPropagation();">+ В корзину</button>
+            </div>
+            <div class="menu-item" data-name="Лимонад" data-price="280" data-ingredients="Лимон, базилик, содовая, сахарный сироп, лёд">
+                <img src="https://i.pinimg.com/736x/7f/8a/9b/7f8a9b2c3d4e5f6a7b8c9d0e1f2a3b4c.jpg" alt="Лимонад">
+                <h3>Лимонад домашний</h3>
+                <div class="desc">Лимон, базилик, содовая</div>
+                <span class="price">280 ₽</span>
+                <button class="add-btn" onclick="addToCart(this); event.stopPropagation();">+ В корзину</button>
+            </div>
+            <div class="menu-item" data-name="Чай чёрный" data-price="180" data-ingredients="Цейлонский чай, бергамот, сахар">
+                <img src="https://i.pinimg.com/736x/6e/7b/1a/6e7b1a2e3f4a5b6c7d8e9f0a1b2c3d4e.jpg" alt="Чай">
+                <h3>Чай чёрный</h3>
+                <div class="desc">Цейлонский, с бергамотом</div>
+                <span class="price">180 ₽</span>
+                <button class="add-btn" onclick="addToCart(this); event.stopPropagation();">+ В корзину</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== КАРТА ===== -->
+    <section class="map-section fade-up">
+        <h2 class="section-title">📍 Мы на карте</h2>
+        <p class="section-sub">г. Сочи, ул. Пушкина, 39</p>
+        <div class="map-container">
+            <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3A8e8b7c8e4f8e8c8e8f8e8f8e8f8e8f8e&amp;source=constructor" allowfullscreen></iframe>
+        </div>
+    </section>
+<!-- ===== БРОНИРОВАНИЕ ===== -->
+    <section class="booking-section fade-up">
+        <h2 class="section-title">🍷 Бронирование столика</h2>
+        <p class="section-sub">Забронируйте столик заранее</p>
+        <form onsubmit="submitBooking(event)">
+            <div class="form-row">
+                <input type="text" id="bname" placeholder="Ваше имя" required>
+                <input type="tel" id="bphone" placeholder="Телефон" required>
+            </div>
+            <div class="form-row">
+                <input type="date" id="bdate" required>
+                <input type="time" id="btime" required>
+            </div>
+            <select id="bguests">
+                <option>1 гость</option>
+                <option selected>2 гостя</option>
+                <option>3 гостя</option>
+                <option>4 гостя</option>
+                <option>5 гостей</option>
+                <option>6 гостей</option>
+                <option>Более 6</option>
+            </select>
+            <textarea id="bcomment" rows="2" placeholder="Особые пожелания (детский стульчик, у окна и т.д.)"></textarea>
+            <button type="submit" class="btn-gold" style="width:100%;">Забронировать</button>
+        </form>
+    </section>
+</div>
+
+<!-- ===== КОРЗИНА ===== -->
+<div class="cart-overlay" id="cartOverlay">
+    <div class="cart-panel">
+        <button class="close" onclick="toggleCart()">✕</button>
+        <h2>🛒 Корзина</h2>
+        <div id="cartItems"></div>
+        <div class="cart-total" id="cartTotal">Итого: 0 ₽</div>
+        <button class="cart-checkout" onclick="checkout()">Оформить заказ</button>
+    </div>
+</div>
+
+<style>
+    .cart-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.8);
+        justify-content: center;
+        align-items: center;
+        z-index: 999;
+        backdrop-filter: blur(6px);
+    }
+    .cart-overlay.open { display: flex; }
+    .cart-panel {
+        background: #1a1a1a;
+        border: 2px solid #d4af37;
+        max-width: 460px;
+        width: 100%;
+        border-radius: 24px;
+        padding: 30px;
+        max-height: 80vh;
+        overflow-y: auto;
+        color: #f5f0e8;
+        animation: fadeIn 0.3s ease;
+    }
+    @keyframes fadeIn {
+        from { opacity: 0; transform: scale(0.95); }
+        to { opacity: 1; transform: scale(1); }
+    }
+    .cart-panel .close {
+        float: right;
+        background: none;
+        border: none;
+        color: #888;
+        font-size: 28px;
+        cursor: pointer;
+    }
+    .cart-panel h2 { font-weight: 300; letter-spacing: 2px; margin-bottom: 20px; color: #d4af37; }
+    .cart-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 12px 0;
+        border-bottom: 1px solid #2a2a2a;
+    }
+    .cart-total {
+        font-size: 24px;
+        font-weight: bold;
+        margin: 20px 0;
+        text-align: right;
+        color: #d4af37;
+    }
+    .cart-checkout {
+        background: #d4af37;
+        color: #0a0a0a;
+        border: none;
+        padding: 14px;
+        width: 100%;
+        border-radius: 40px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    .cart-checkout:hover { background: #f5f0e8; }
+</style>
+
+<script>
+// ===== ЧАСТИЦЫ =====
+const canvas = document.getElementById('particles-canvas');
+const ctx = canvas.getContext('2d');
+let w, h;
+const particles = [];
+const count = 70;
+
+function resize() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resize);
+resize();
+
+class Particle {
+    constructor() {
+        this.reset();
+    }
+    reset() {
+        this.x = Math.random() * w;
+        this.y = Math.random() * h;
+        this.size = Math.random() * 3 + 1;
+        this.speedX = (Math.random() - 0.5) * 0.4;
+        this.speedY = (Math.random() - 0.5) * 0.4;
+        this.opacity = Math.random() * 0.5 + 0.2;
+    }
+    update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        if (this.x > w⠞⠺⠞⠟⠞⠵⠵⠺⠞⠞⠺⠞⠟⠞this.
+
+> Артемий:
+y > h || this.y < 0) this.reset();
+    }
+    draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = rgba(212, 175, 55, ${this.opacity});
+        ctx.fill();
+    }
+}
+for (let i = 0; i < count; i++) particles.push(new Particle());
+
+function animate() {
+    ctx.clearRect(0, 0, w, h);
+    particles.forEach(p => { p.update(); p.draw(); });
+    requestAnimationFrame(animate);
+}
+animate();
+
+// ===== ПОКАЗ СОСТАВА ПРИ КЛИКЕ =====
+document.querySelectorAll('.menu-item').forEach(item => {
+    item.addEventListener('click', function(e) {
+        if (e.target.classList.contains('add-btn')) return;
+        const name = this.dataset.name;
+        const ingredients = this.dataset.ingredients || 'Состав не указан';
+        const price = this.dataset.price;
+        alert(`🍽 ${name}\n\nСостав: ${ingredients}\n\nСтоимость: ${price} ₽`);
+    });
+});
+
+// ===== КОРЗИНА =====
+let cart = [];
+
+function addToCart(btn) {
+    const item = btn.closest('.menu-item');
+    const name = item.dataset.name;
+    const price = parseInt(item.dataset.price);
+    cart.push({ name, price });
+    document.getElementById('cartCount').textContent = cart.length;
+    btn.textContent = '✅';
+    btn.style.background = '#2e7d32';
+    setTimeout(() => {
+        btn.textContent = '+ В корзину';
+        btn.style.background = '#d4af37';
+    }, 1500);
+}
+
+function toggleCart() {
+    const overlay = document.getElementById('cartOverlay');
+    overlay.classList.toggle('open');
+    if (overlay.classList.contains('open')) renderCart();
+}
+
+function renderCart() {
+    const container = document.getElementById('cartItems');
+    const total = document.getElementById('cartTotal');
+    if (cart.length === 0) {
+        container.innerHTML = '<p style="color:#666; text-align:center;">Корзина пуста</p>';
+        total.textContent = 'Итого: 0 ₽';
+        return;
+    }
+    let html = '', sum = 0;
+    cart.forEach((item, i) => {
+        sum += item.price;
+        html += <div class="cart-item"><span>${item.name}</span><span>${item.price} ₽ <button onclick="removeItem(${i})" style="background:none;border:none;color:#d42a2a;cursor:pointer;">✕</button></span></div>;
+    });
+    container.innerHTML = html;
+    total.textContent = Итого: ${sum} ₽;
+}
+
+function removeItem(index) {
+    cart.splice(index, 1);
+    document.getElementById('cartCount').textContent = cart.length;
+    renderCart();
+}
+
+function checkout() {
+    if (cart.length === 0) return alert('Корзина пуста');
+    const sum = cart.reduce((s, i) => s + i.price, 0);
+    const items = cart.map(i => i.name).join(', ');
+    alert(`✅ Заказ оформлен!\n\nБлюда: ${items}\nСумма: ${sum} ₽\n\nС вами свяжется администратор для подтверждения.`);
+    cart = [];
+    document.getElementById('cartCount').textContent = 0;
+    renderCart();
+    toggleCart();
+}
+
+// ===== БРОНИРОВАНИЕ =====
+function submitBooking(e) {
+    e.preventDefault();
+    alert(
+        '✅ Заявка на бронирование принята!\n\n' +
+        'Имя: ' + document.getElementById('bname').value + '\n' +
+        'Телефон: ' + document.getElementById('bphone').value + '\n' +
+        'Дата: ' + document.getElementById('bdate').value + '\n' +
+        'Время: ' + document.getElementById('btime').value + '\n' +
+        'Гостей: ' + document.getElementById('bguests').value + '\n' +
+        'Пожелания: ' + (document.getElementById('bcomment').value || '—') + '\n\n' +
+        'Администратор свяжется с вами для подтверждения.'
+    );
+    this.reset();
+}
+
+// ===== АНИМАЦИЯ ПОЯВЛЕНИЯ =====
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
